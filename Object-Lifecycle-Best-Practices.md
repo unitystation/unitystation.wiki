@@ -7,7 +7,7 @@ All components in the game still follow the [normal Unity function flow as docum
 
 **What lifecycle methods must your component implement?**
 1. All components should put their init logic in the normal Unity methods (`Start`, `Awake`, etc...) regardless of the situation (if using SyncVars, also see [[SyncVar Best Practices for Easy Networking]].
-1. You should ALSO implement init logic using `IOnStageServer` / `IOnStageClient` / `IOffStageServer` so it can be safely reused and / or cloned. Note that objects without an ObjectBehavior (which is rare) are not pool-able.
+1. You should ALSO implement init logic using `IOnStageServer` / `IOnStageClient` / `IOffStageServer` so it can be safely reused and / or cloned. Note that objects without an ObjectBehavior (which is rare) are not pool-able except when being spawned client-side only.
 
 **To test that your component spawns / despawns properly**
 1. Use dev spawner to spawn an object contains your component. This will ensure it gets the PoolPrefabTracker component so it will be pooled. Objects which start in the scene do not have PoolPrefabTracker thus aren't pooled.
