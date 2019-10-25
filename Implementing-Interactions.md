@@ -13,9 +13,6 @@
   * [Precedence of Interaction Components](#precedence-of-interaction-components)
   * [Interaction Logic Flow](#interaction-logic-flow)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-
 For info on the Right Click Menu, see [[Right Click Menu]].
 
 This page describes the interaction system for Unitystation, also called Interaction Framework 2 (IF2), due to being a replacement of the previous approach to interactions.
