@@ -142,7 +142,7 @@ Here's good examples of how to document each of these:
     ```
 
 # Component and Scriptable Object Design
-1. If a field should be assignable in editor, make it private and add the `[SerializedField]` attribute. If other classes must be able to read the field, use a getter-only auto property. This improves the encapsulation of your class, preventing other components from potentially breaking your class. Don't trust that others will know they aren't supposed to touch the field!:
+1. If a field should be assignable in editor, make it private and add the `[SerializedField]` attribute. If other classes must be able to read the field, use a getter-only auto property. This improves the encapsulation of your class, preventing other components from potentially breaking your class. **Don't trust that others will know they aren't supposed to modify your field!**:
    ```csharp
    public class Health : MonoBehavior
    {
@@ -154,7 +154,7 @@ Here's good examples of how to document each of these:
    }
    ```
 1. If you are SURE that you want the field to be modifiable by other classes, you can turn the getter into a property so you can add logic to validate / react to when the value is changed by other classes. 
-You should almost NEVER just have a public field without any setter logic, as in most cases your component
+**You should almost NEVER just have a public field without any setter logic**, as in most cases your component
 will need to perform some logic when the value is changed.  
    ```csharp
    public class Health : MonoBehavior
