@@ -6,6 +6,13 @@ These are NOT rules, and reviewers don't expect developers to be able to follow 
 
 As a supplement to this, you can check out some best practices for Unity development here: [50 Tips and Best Practices for Unity](https://www.gamasutra.com/blogs/HermanTulleken/20160812/279100/50_Tips_and_Best_Practices_for_Unity_2016_Edition.php)
 
+- [Code Style](#code-style)
+- [Component and Scriptable Object Design](#component-and-scriptable-object-design)
+- [Code Design](#code-design)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 # Code Style
 1. Document public stuff using /// comments (XML comments). This includes public classes, structs, properties, fields, and methods. Parameters and return values should be descriptive. Class documentation should describe the purpose of the class.
 Here's good examples of how to document each of these:
@@ -154,7 +161,7 @@ Here's good examples of how to document each of these:
    }
    ```
 1. If you are SURE that you want the field to be modifiable by other classes, you can turn the getter into a property so you can add logic to validate / react to when the value is changed by other classes. 
-**You should almost NEVER just have a public field without any setter logic**, as in most cases your component
+**You should almost NEVER have a public field without any setter logic**, as in most cases your component
 will need to perform some logic when the value is changed.  
    ```csharp
    public class Health : MonoBehavior
