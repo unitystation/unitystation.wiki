@@ -162,13 +162,14 @@ Here's good examples of how to document each of these:
    ```
 1. If you are SURE that you want the field to be modifiable by other classes, you can turn the getter into a property so you can add logic to validate / react to when the value is changed by other classes. 
 **You should almost NEVER have a public field without any setter logic**, as in most cases your component
-will need to perform some logic when the value is changed.  
+will need to perform some logic when the value is changed. As always, make sure to document the effect of setting.  
    ```csharp
    public class Health : MonoBehavior
    { 
      [SerializeField] private float initialHP;
      ///<summary>
-     ///The initial HP of this character.
+     ///The initial HP of this character. Setting this
+     ///will cause the character's HP to be higher upon respawn.
      ///</summary>
      public float InitialHP 
      {
