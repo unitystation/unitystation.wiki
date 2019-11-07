@@ -161,8 +161,9 @@ Here's good examples of how to document each of these:
    }
    ```
 1. If you are SURE that you want the field to be modifiable by other classes, you can turn the getter into a property so you can add logic to validate / react to when the value is changed by other classes. 
-**You should almost NEVER have a public field without any setter logic**, as in most cases your component
-will need to perform some logic when the value is changed. As always, make sure to document the effect of setting.  
+**You should usually not have a public field without any setter logic**, as in most cases your component
+will need to perform some logic when the value is changed. If you really don't need any setter logic, it's okay
+to just leave it as a public field without a property. As always, make sure to document the effect of getting / setting.  
    ```csharp
    public class Health : MonoBehavior
    { 
