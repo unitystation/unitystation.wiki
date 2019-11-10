@@ -39,7 +39,7 @@
     * [[Writing Scripts]]
     * [[How to Use and Hate UniCloth]]
     * [[SyncVar Best Practices for Easy Networking]]
-    * ★ [[Object Lifecycle Best Practices]]
+    * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * [[RPC vs Netmsg]]
     * [[Networking (Network Messages)]]
     * [[Creating items in UnityStation]]
