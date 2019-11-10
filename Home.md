@@ -19,9 +19,9 @@ As this project is in its early stages, this wiki will serve the purpose of prov
 * **Development**
     * [[Directory Structure]]
     * [[Component Development Checklist]]
-    * [[Implementing Interactions]]
-    * [[Inventory System]]
-    * [[Proper Spawning and Despawning (Object Lifecycle)]]
+    * ★ [[Implementing Interactions]]
+    * ★ [[Inventory System]]
+    * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * [[SyncVar Best Practices for Easy Networking]]
     * [[Right Click Menu]]
     * [[NetUI]]
