@@ -7,12 +7,12 @@
 - [Usage and FAQs](#usage-and-faqs)
   * [How do I move stuff into / out of / between slots?](#how-do-i-move-stuff-into-out-of-between-slots)
   * [How do I check on the current status of things in inventory?](#how-do-i-check-on-the-current-status-of-things-in-inventory)
-  * [How can I know where an object is in the world when it's in a slot?](#how-can-i-know-where-an-object-is-in-the-world-when-it-s-in-a-slot)
+  * [How can I know where an object is in the world when it's in a slot?](#how-can-i-know-where-an-object-is-in-the-world-when-its-in-a-slot)
   * [How can I react to an object being moved in inventory?](#how-can-i-react-to-an-object-being-moved-in-inventory)
   * [How can I react to the contents of a particular ItemSlot changing?](#how-can-i-react-to-the-contents-of-a-particular-itemslot-changing)
   * [How do I update the sprite shown in the UI slots?](#how-do-i-update-the-sprite-shown-in-the-ui-slots)
   * [How do I create instances of these various Scriptable Objects?](#how-do-i-create-instances-of-these-various-scriptable-objects)
-  * [My inventory movement isn't working, why?](#my-inventory-movement-isn-t-working--why)
+  * [My inventory movement isn't working, why?](#my-inventory-movement-isnt-working-why)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
