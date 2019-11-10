@@ -24,6 +24,7 @@ As this project is in its early stages, this wiki will serve the purpose of prov
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * [[SyncVar Best Practices for Easy Networking]]
     * [[Right Click Menu]]
+    * [[Item Traits System]]
     * [[Occupations]]
     * [[NetUI]]
     * [[Physics Layers]]
