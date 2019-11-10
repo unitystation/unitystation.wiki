@@ -21,6 +21,7 @@ As this project is in its early stages, this wiki will serve the purpose of prov
     * [[Module Structure]]
     * [[Implementing Interactions]]
     * [[Component Development Checklist]]
+    * [[Inventory System]]
     * [[Right Click Menu]]
     * [[NetUI]]
     * [[Physics Layers]]
