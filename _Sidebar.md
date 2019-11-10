@@ -31,6 +31,7 @@
     * [[Module Structure]]
     * ★ [[Implementing Interactions]]
     * [[Component Development Checklist]]
+    * [[Inventory System]]
     * [[Right Click Menu]]
     * [[Physics Layers]]
     * [[NetUI]]
