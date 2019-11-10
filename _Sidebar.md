@@ -28,10 +28,10 @@
 
 * **Development**
     * [[Directory Structure]]
-    * [[Module Structure]]
     * ★ [[Implementing Interactions]]
+    * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
+    * * [[Inventory System]]
     * [[Component Development Checklist]]
-    * [[Inventory System]]
     * [[Right Click Menu]]
     * [[Physics Layers]]
     * [[NetUI]]
@@ -39,7 +39,6 @@
     * [[Writing Scripts]]
     * [[How to Use and Hate UniCloth]]
     * [[SyncVar Best Practices for Easy Networking]]
-    * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * [[RPC vs Netmsg]]
     * [[Networking (Network Messages)]]
     * [[Creating items in UnityStation]]
@@ -47,6 +46,7 @@
     * [[Electricity-Development]]
     * [[How to use the in game debugger]]
     * [[Helpful Functions Cheatsheet]]
+    * [[Module Structure]]
 
 
 * **Website Development**
