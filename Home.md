@@ -18,18 +18,17 @@ As this project is in its early stages, this wiki will serve the purpose of prov
 
 * **Development**
     * [[Directory Structure]]
-    * [[Module Structure]]
-    * [[Implementing Interactions]]
     * [[Component Development Checklist]]
+    * [[Implementing Interactions]]
     * [[Inventory System]]
+    * [[Proper Spawning and Despawning (Object Lifecycle)]]
+    * [[SyncVar Best Practices for Easy Networking]]
     * [[Right Click Menu]]
     * [[NetUI]]
     * [[Physics Layers]]
     * [[How to Map]]
     * [[Writing Scripts]]
     * [[How to Use and Hate UniCloth]]
-    * [[SyncVar Best Practices for Easy Networking]]
-    * [[Object Lifecycle Best Practices]]
     * [[RPC vs Netmsg]]
     * [[Networking (Network Messages)]]
     * [[Creating items in UnityStation]]
@@ -37,6 +36,7 @@ As this project is in its early stages, this wiki will serve the purpose of prov
     * [[Electricity-Development]]
     * [[How to use the in game debugger]]
     * [[Helpful Functions Cheatsheet]]
+    * [[Module Structure]]
 
 * **GIT**
     * [[GIT basics]]
