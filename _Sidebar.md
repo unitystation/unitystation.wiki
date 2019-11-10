@@ -28,10 +28,10 @@
 
 * **Development**
     * [[Directory Structure]]
+    * [[Component Development Checklist]]
     * ★ [[Implementing Interactions]]
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
-    * * [[Inventory System]]
-    * [[Component Development Checklist]]
+    * ★ [[Inventory System]]
     * [[Right Click Menu]]
     * [[Physics Layers]]
     * [[NetUI]]
