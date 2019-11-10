@@ -33,6 +33,7 @@
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * ★ [[Inventory System]]
     * [[Right Click Menu]]
+    * [[Occupations]]
     * [[Physics Layers]]
     * [[NetUI]]
     * [[How to Map]]
