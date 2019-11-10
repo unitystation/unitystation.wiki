@@ -33,6 +33,7 @@
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * ★ [[Inventory System]]
     * [[Right Click Menu]]
+    * [[Item Traits System]]
     * [[Occupations]]
     * [[Physics Layers]]
     * [[NetUI]]
