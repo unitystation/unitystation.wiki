@@ -29,10 +29,10 @@ usability concerns you might have as soon as possible.
 An object gains the ability to store items by attaching an `ItemStorage` component. An ItemStorage provides one or more `ItemSlot`s, accessible via the ItemStorage API. `ItemSlot` can store one item or be empty. 
 The `ItemStorage` component has 3 critical editor fields:
 
-* Storage Structure - defines which slots are available in this object. It can have 0 or more **indexed slots** (slots which are identified by a number, starting from 0) and **named slots** (identified by a NamedSlot enum value).
+* Storage Structure - (required) defines which slots are available in this object. It can have 0 or more **indexed slots** (slots which are identified by a number, starting from 0) and **named slots** (identified by a NamedSlot enum value).
 These SOs (Scriptable Objects) currently live in Resources/ScriptableObjects/Inventory/Structure
-* Storage Capacity - defines what is allowed to fit in the various slots of this object.  
-* Storage Populator - defines how the slots should be populated when the item spawns.
+* Storage Capacity - (required) defines what is allowed to fit in the various slots of this object.  
+* Storage Populator - (optional) defines how the slots should be populated when the item spawns.
 
 
 ## Storage Capacity
