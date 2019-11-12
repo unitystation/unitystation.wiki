@@ -39,7 +39,6 @@
     * [[NetUI]]
     * [[How to Map]]
     * [[Writing Scripts]]
-    * [[How to Use and Hate UniCloth]]
     * [[SyncVar Best Practices for Easy Networking]]
     * [[RPC vs Netmsg]]
     * [[Networking (Network Messages)]]
