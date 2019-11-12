@@ -1,7 +1,7 @@
 # Introduction
 In this guide we'll explore the fundamental concepts and components you'll need in order to create items in the UnityStation project.
 
-### If you want to go straight to the nitty-gritty, check out the [TL;DR](#tldr) section.
+### If you don't want to fall asleep, check out the [TL;DR](#tldr) section.
 
 # Prefabs and you
 
@@ -37,7 +37,8 @@ The **Network Identity component** is an essential component for working with Un
 
 It ensures that the GameObject has a unique identity (called the Network Instance Id) and is synced across clients and servers, and as such most GameObject used in UnityStation will need a Network Identity component.
 
-The Network Identity component only has two toggleable properties: Server Only and Local Player Authority. Don't touch these.
+The Network Identity component only has two toggleable properties: Server Only and Local Player Authority. 
+Don't touch these.
 
 References:
 * https://docs.unity3d.com/Manual/UNet.html
@@ -47,7 +48,8 @@ References:
 * https://docs.unity3d.com/Manual/UNetUsingHLAPI.html
 
 # Items
-Items in unity station are composed of six primary components, **Item Attributes**, **Custom Net Transform**, **Network Identity**, **Object Behaviour**, **Register Item**, **Pickupable** and the **Sprite Rotation Matrix** component. Of these, Custom Net Transform, Network Identity, Pickupable and Sprite Rotation Matrix can just be attached to an object without any further changes to the fields provided by these components.
+Items in unity station are generally composed of several primary components, **Item Attributes**, **Custom Net Transform**, **Network Identity**, **Object Behaviour**, **Register Item**, **Pickupable** and the **Sprite Matrix Rotation** component. Of these, Custom Net Transform, Network Identity, Pickupable and Sprite Matrix Rotation can just be attached to an object without any further changes to the fields provided by these components.
+Additionally, add an **Integrity** component unless you want your item to be indestructible.
 
 Other components you might wish to attach are **Food Behaviour** for food items or components derived **Health Behaviour** for items that can be damaged.
 
@@ -55,16 +57,12 @@ Other components you might wish to attach are **Food Behaviour** for food items 
 
 The **Item Attributes** component defines the basic characteristics of an item.
 
-The component exposes the following public fields:
-* Cloth: **(NOT CURRENTLY IN USE)**
-* Clothing reference: Sprite position on the clothing sprite sheet.
-* Hierarchy: This one is special, we will return to it in another section.
-* In hand reference Left & Right: Sprite positions from the Inhand sprite sheet.
+The component exposes the following public fields, they're mostly self explanatory:
 * Item Description: A string describing the item.
 * Item Name: The name of the item.
 * Size: The size of the item.
-* Sprite Type: An enum describing what type of sprite the item uses, and more importantly from which sprite-sheet the sprite comes. Possible values are **Items**, **Clothing**, and **Guns**.
-* Type: An enum describing what type of item it is.
+* Initial Traits: [Read about Traits](https://github.com/unitystation/unitystation/wiki/Item-Traits-System)
+* Damage and throw stats, affect throw speed, range and damage in various scenarios
 
 ## The Custom Net Transform Component
 The **Custom Net Transform** component is a component that allows items to be moved in various ways, such as being pushed, appear and disappear.
@@ -101,13 +99,14 @@ This is for the people that just want to add a new item.
 Use the following asset workflow:
 1. Create your GameObject and name it. 
 2. Add the **Item Attributes** component and it will tell you all the other required components to add, which are: 
-    * **Network Identity**
+    * **Network Identity** (added automatically)
     * **Custom Net Transform**
     * **Pickupable**
     * **Object Behaviour**
     * **Register Item**
-    * **Sprite Rotation Matrix**
-    * Plus any other components which are necessary.
+    * **Sprite Matrix Rotation**
+    * **Integrity**
+    * Plus any other components which are necessary (**Meleeable** if your item can be attacked by melee)
 3. Edit the fields to suit your needs.
 4. Add your prefab to suitable directory under `Assets/Resources/Prefabs/Items/[ Item Type ]/`.
 
