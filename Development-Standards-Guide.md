@@ -137,7 +137,7 @@ Here's good examples of how to document each of these:
     ```
 
 # Component and Scriptable Object Design
-1. If a field should be assignable in editor, make it private and add the `[SerializedField]` attribute. If other classes must be able to read the field, use a getter-only auto property. This improves the encapsulation of your class, preventing other components from potentially breaking your class. **Don't trust that others will know they aren't supposed to modify your field!**:
+1. If a field should be assignable in editor, make it private and add the `[SerializeField]` attribute. If other classes must be able to read the field, use a getter-only auto property. This improves the encapsulation of your class, preventing other components from potentially breaking your class. **Don't trust that others will know they aren't supposed to modify your field!**:
    ```csharp
    public class Health : MonoBehavior
    {
