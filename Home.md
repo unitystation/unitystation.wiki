@@ -30,7 +30,6 @@ As this project is in its early stages, this wiki will serve the purpose of prov
     * [[Physics Layers]]
     * [[How to Map]]
     * [[Writing Scripts]]
-    * [[How to Use and Hate UniCloth]]
     * [[RPC vs Netmsg]]
     * [[Networking (Network Messages)]]
     * [[Creating items in UnityStation]]
