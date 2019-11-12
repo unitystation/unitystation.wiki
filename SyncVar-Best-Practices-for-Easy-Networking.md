@@ -55,15 +55,15 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
       }
     ```
     * In some cases, you might want to have this logic also / instead in Awake() or OnEnabled(), but OnStartServer is a safe bet.
-5. (Only if you have a hook method) Implement OnSpawnedServer and set the syncvar field to the default value. This is a method which is invoked when an object is being spawned, regardless of if it's coming from the pool or not. This ensures that the object is properly re-initialized when it is being spawned from the object pool.
+5. (Only if you have a hook method) Implement the IServerSpawn interface and set the syncvar field to the default value in the method. This is a method which is invoked when an object is being spawned, regardless of if it's coming from the pool or not. This ensures that the object is properly re-initialized when it is being spawned from the object pool.
     ```csharp
-      private void OnSpawnedServer()
+      public void OnSpawnServer()
       {
         //object starts not on fire
         SyncOnFire(false);
         
         //if extending another component
-        base.OnSpawnedServer();
+        base.OnSpawnServer();
       }
     ```
 5. (Only if you have a hook method) The ONLY place you are allowed to change the value of the syncvar field is via the syncvar hook and only on the server! Never change the value on the client side, and never modify the field directly. If you are on the server and you want to change the field value, call the hook method and pass it the new value. This ensures that the hook logic will always be fired on both client and server side.
