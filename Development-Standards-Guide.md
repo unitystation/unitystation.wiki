@@ -121,18 +121,6 @@ Here's good examples of how to document each of these:
     ```
 1. Any TODO comments added in a PR should be accompanied by a corresponding issue in the issue tracker. A TODO comment means that there's something we need to remember to do, so we need to put it in the issue tracker to make sure we remember.
 1. Script folders should have no more than 10 scripts in a given folder. Reorganize, refactor, or add subfolders as needed to avoid folders getting too large.
-1. Braces should always be used even when they are optional
-    ```csharp
-    //don't do this
-    if (somecondition)
-      doSomething();
-
-    //do this instead
-    if (somecondition)
-    {
-      doSomething();
-    }
-    ```
 1. Local variables should be declared near where they are used, not at the beginning of their containing block.
     ```csharp
     public float LongMethod()
