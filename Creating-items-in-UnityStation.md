@@ -1,7 +1,7 @@
 # Introduction
 In this guide we'll explore the fundamental concepts and components you'll need in order to create items in the UnityStation project.
 
-If you want to go straight to the nitty-gritty, check out the TL;DR section.
+### If you want to go straight to the nitty-gritty, check out the [TL;DR](#tldr) section.
 
 # Prefabs and you
 
@@ -37,13 +37,7 @@ The **Network Identity component** is an essential component for working with Un
 
 It ensures that the GameObject has a unique identity (called the Network Instance Id) and is synced across clients and servers, and as such most GameObject used in UnityStation will need a Network Identity component.
 
-The Network Identity component only has two toggleable properties: Server Only and Local Player Authority.
-
-Server Only means that the object is only spawned on the server.
-
-Local Player Authority gives authoritative network control to the player, which means leaving the responsibility for the GameObject to the client instead of the server.
-
-![Network Identity](https://i.imgur.com/gQvX5fm.png)
+The Network Identity component only has two toggleable properties: Server Only and Local Player Authority. Don't touch these.
 
 References:
 * https://docs.unity3d.com/Manual/UNet.html
@@ -71,30 +65,9 @@ The component exposes the following public fields:
 * Size: The size of the item.
 * Sprite Type: An enum describing what type of sprite the item uses, and more importantly from which sprite-sheet the sprite comes. Possible values are **Items**, **Clothing**, and **Guns**.
 * Type: An enum describing what type of item it is.
-* Network channel: QoS channel to use for updates for this script, derived from Network Behaviour.
-* Network send interval: Attribute which is derived from NetworkBehaviour. Determines maximum update rate in seconds.
-
-## The Hierarchy attribute.
-The hierarchy attribute in Item Attributes can be used to parse SS13 metadata from the hier.txt file.
-An example of a hier string would be, for optical meson scanners, `/obj/item/clothing/glasses/meson`.
-After you fill this in, it would grab sprites, inhand references, description, other attributes from the metadata automatically.
-
-![Item attributes](https://i.imgur.com/4LseziQ.png)
 
 ## The Custom Net Transform Component
 The **Custom Net Transform** component is a component that allows items to be moved in various ways, such as being pushed, appear and disappear.
-
-The Custom Net Transform component derives from `ManagedNetworkBehaviour` which in turn derives from `NetworkBehaviour`.
-`NetworkBehaviour` is a UNet component that in turn derives from `MonoBehaviour`, and as such it is intended to be used where MonoBehaviour would normally be used outside of a UNet context.
-
-The Managed Network Transform component also provides the `OnEnable()` and `OnDisable()` methods that add or remove the object instance to the custom UpdateManager.
-
-The component exposes the following fields:
-* Speed multiplier: Factor for flying/lerp'ing speed. Higher numbers mean objects travel faster.
-* Is Pushing: Enables the item to push other objects.
-* Predictive Pushing: Tells the server to try to predict where the item will be pushed.
-
-It also exposes the Network Channel and Network Send Interval variables from NetworkBehaviour.
 
 ![Custom net transform](https://i.imgur.com/APfCmFX.png)
 
