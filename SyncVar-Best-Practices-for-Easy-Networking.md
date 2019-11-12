@@ -44,17 +44,6 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
         base.OnStartClient();
       }
     ```
-4. (Only if you have a hook method) Define an OnStartServer method (if not already defined) and invoke the hook. This ensures the hook is called on the server side for the initial value of the field.
-    ```csharp
-      public override void OnStartServer()
-      {
-        SyncOnFire(this.onFire);
-        
-        //if extending another component
-        base.OnStartServer();
-      }
-    ```
-    * In some cases, you might want to have this logic also / instead in Awake() or OnEnabled(), but OnStartServer is a safe bet.
 5. (Only if you have a hook method) Implement the IServerSpawn interface and set the syncvar field to the default value in the method. This is a method which is invoked when an object is being spawned, regardless of if it's coming from the pool or not. This ensures that the object is properly re-initialized when it is being spawned from the object pool.
     ```csharp
       public void OnSpawnServer()
