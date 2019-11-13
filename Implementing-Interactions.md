@@ -29,7 +29,7 @@ Here's a brief description of the current interaction types:
   * HandActivate - Triggers when using the Activate (defaults to "Z") key or clicking the item while it is in the active hand.
   * InventoryApply - Like HandApply, but targeting something in the inventory rather than in the world. Triggers when clicking an item in the inventory when the active hand has an item or is empty (in which case UsedObject will be null).
   * AimApply - like hand apply, but does not have a specific targeted object (it simply aims where the mouse is) and can occur at some interval while the mouse is being held down after being clicked in the game world. For things like shooting a semi-auto or automatic weapon, spraying fire extinguisher, etc...
-  * MouseDrop - Click and drag a MouseDraggable object in the game world and release it to drop.
+  * MouseDrop - Click and drag a MouseDraggable object in the game world or an item in inventory and release it to drop on something in the game world (not in inventory).
   * PositionalHandApply - like hand apply, but stores (and transmits) the specific position on the object that was clicked - useful for large objects which have different behavior based on where they are clicked (such as tilemaps). This is separate from HandApply so that the length of netmessages can be reduced (the vector of the position is only added to the message for PositionalHandApply but can be excluded for HandApply).
   
 For example, here's a simple IC, HasNetTab, which pops up a console tab (such as the shuttle console) when the component's object is clicked:
@@ -214,7 +214,7 @@ The remaining sections server as a reference for the details of IF2.
 
 ## Interaction Types
 Here are the current interactions. More may be added as different objects require different use cases:
-* MouseDrop - Click and drag a MouseDraggable object in the game world and release it to drop.
+* MouseDrop - Click and drag a MouseDraggable object in the world or an item in inventory and release it to drop on something in the world (not in inventory).
 * HandApply - click something in the game world. The item in the active hand (or empty hand) is applied to the thing that was clicked. Targets a specific object or tile.
 * PositionalHandApply - like hand apply, but stores (and transmits) the specific position on the object that was clicked - useful for large objects which have different behavior based on where they are clicked (such as tilemaps). This is separate from HandApply so that the length of netmessages can be reduced (the vector of the position is only added to the message for PositionalHandApply but can be excluded for HandApply).
 * AimApply - like hand apply, but does not have a specific targeted object (it simply aims where the mouse is) and can occur at some interval while the mouse is being held down after being clicked in the game world. For things like shooting a semi-auto or automatic weapon, spraying fire extinguisher, etc...
