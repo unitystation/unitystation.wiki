@@ -219,7 +219,7 @@ Here are the current interactions. More may be added as different objects requir
 * PositionalHandApply - like hand apply, but stores (and transmits) the specific position on the object that was clicked - useful for large objects which have different behavior based on where they are clicked (such as tilemaps). This is separate from HandApply so that the length of netmessages can be reduced (the vector of the position is only added to the message for PositionalHandApply but can be excluded for HandApply).
 * AimApply - like hand apply, but does not have a specific targeted object (it simply aims where the mouse is) and can occur at some interval while the mouse is being held down after being clicked in the game world. For things like shooting a semi-auto or automatic weapon, spraying fire extinguisher, etc...
 * HandActivate - Triggers when using the "Z" key or clicking the item while it is in the active hand.
-* InventoryApply - Like HandApply, but targeting something in the inventory rather than in the world. Triggers when clicking an item in the inventory when the active hand has an item or is empty (in which case UsedObject will be null).
+* InventoryApply - Like HandApply, but targeting something in the inventory rather than in the world. Triggers when clicking an item in the inventory when the active hand has an item or is empty (in which case UsedObject will be null), or when dragging an item from one slot to another.
 
 ## Precedence of Interaction Components
 This list indicates the current order of precedence for checking for an interaction on a given frame. Consider this an "abridged version" of the next section.
