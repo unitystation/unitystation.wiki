@@ -35,6 +35,7 @@
     * [[Right Click Menu]]
     * [[Item Traits System]]
     * [[Occupations]]
+    * [[Spatial Relationships: Checking When Stuff Moves Away]]
     * [[Physics Layers]]
     * [[NetUI]]
     * [[How to Map]]
