@@ -45,12 +45,13 @@ These SOs live in Resources/ScriptableObjects/Inventory/Structure
 Storage populator is any ScriptableObject which subclasses `ItemStoragePopulator`, which defines how to populate an ItemStorage. Subclasses of `SlotPopulator` are used to define how to populate an individual item slot. For example, `NamedSlotStoragePopulator` defines which SlotPopulator should be used to populate each named slot. As another example, the `AutoOccupationStoragePopulator` populates a player character's storage when they spawn based on the player's occupation (and each occupation's storage is defined using a NamedSlotStoragePopulator, in addition
  to a standard populator used across all occupations).
 
-PrefabSlotPopulator populates a slot using a configured prefab. ClothSlotPopulator populates a slot using a configured ClothData.
+Individual slots can be populated using any SO that is a subclass of SlotPopulator. For example, subclasses of Spawnable such as SpawnablePrefab and SpawnableCloth can be used to put prefabs and cloths into slots. If you need custom logic for populating a slot, you can also write your own subclass of SlotPopulator (see AutoIDSlotPopulator for example).
 
 Storage Populators can also be used in other situations, not just when an object spawns. Simply call the `ItemStorage.ServerPopulate` method and provide the instance of `ItemStoragePopulator` that should be used.
 
 These SOs currently live in Resources/ScriptableObjects/Inventory/Populators.
 
+Spawnables (for populating individual slots) live in Resources/ScriptableObjects/Lifecycle/Spawnable.
 
 ## Visibility
 The server knows all of the contents of every slot at all times. However, each client only knows the contents of the slots that the server has informed
@@ -128,6 +129,8 @@ to call this even if your object is not currently in a slot, so go ahead and jus
 ## How do I create instances of these various Scriptable Objects?
 
 In the Project pane in Unity, right click and go to Create > Inventory to see all the currently defined SOs relating to inventory.
+
+For Spawnables (for populating individual slots), simply go to Create > Spawnable to see all the possible Spawnable SOs.
 
 ## My inventory movement isn't working, why?
 
