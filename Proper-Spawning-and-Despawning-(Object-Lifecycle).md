@@ -4,7 +4,7 @@
   * [What lifecycle methods should your component implement?](#what-lifecycle-methods-should-your-component-implement)
   * [Testing / Debugging Object Lifecycle](#testing-debugging-object-lifecycle)
   * [Examples](#examples)
-- [Spawnables] (#spawnables)
+- [Spawnables](#spawnables)
 
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
