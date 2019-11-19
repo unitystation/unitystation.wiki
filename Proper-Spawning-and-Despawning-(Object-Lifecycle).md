@@ -4,6 +4,8 @@
   * [What lifecycle methods should your component implement?](#what-lifecycle-methods-should-your-component-implement)
   * [Testing / Debugging Object Lifecycle](#testing-debugging-object-lifecycle)
   * [Examples](#examples)
+- [Spawnables] (#spawnables)
+
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -80,3 +82,13 @@ You can use a special right click menu command, "Respawn" to simulate despawning
 ## Examples
 
 See `ItemStorage`. It implements a mix of server and client side lifecycle interfaces. You can also search through the codebase for usages of the various lifecycle interfaces.
+
+# Spawnables
+
+Spawnables are assets which are a subclass of the abstract Spawnable SO or classes which implement ISpawnable. These form the core of the lifecycle system. These define how to spawn a particular thing. For example, SpawnablePrefab assets define how to create a particular prefab. All Spawnable / ISpawnable logic runs on the server side only (IClientSpawnable provides an interface for spawning things on the client side which can be used in Spawn.Client).
+
+Spawnables can be created as assets in order to create pre-defined things to spawn (or even put them in a SpawnableList asset to create a list of them), or can be created dynamically at runtime using static methods (for example, see `SpawnablePrefab.For(GameObject prefab)`). At the moment, all spawnable assets live in Resources/ScriptableObjects/Lifecycle/Spawnable .
+
+Any time you need to define a way of spawning something, you can create a subclass of Spawnable and define the configuration and logic for spawning that thing. For example, if you wanted to be able to have pre-defined beakers filled with particular reagents, you could create a SpawnableReagentBeaker and implement logic which spawns the beaker and calls methods to fill it with particular stuff.
+
+Spawnables are, for example, used to define the initial starting inventory of players and storage objects like backpacks. They are also used in SpawnableLists to define the initial contents of lockers.
