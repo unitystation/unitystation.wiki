@@ -32,6 +32,7 @@
     * ★ [[Implementing Interactions]]
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * ★ [[Inventory System]]
+    * [[Navigating DM codebases (like tgstation)]]
     * [[Right Click Menu]]
     * [[Item Traits System]]
     * [[Occupations]]
