@@ -3,35 +3,39 @@ The [SyncVar attribute](https://docs.unity3d.com/Manual/UNetStateSync.html) can 
 # Proper SyncVar Usage
 These are things you should almost ALWAYS do if using syncvar. If you see places in the code where these rules are violated, be suspicious of bugs. Note that most of these tips only apply if you define a "hook" method.
 
-
-1. Add SyncVar to the field you want to sync. The field should almost ALWAYS be private. NEVER allow the field to be directly modified by other components.
+1. Add SyncVar to the field you want to sync. The field should ALWAYS be private, and it should NOT be editor assignable. NEVER allow the field to be directly modified by other components or in editor. If you want to configure an initial value for this field, create a separate editor field for it.
     ```csharp
-    public class Integrity : NetworkBehavior
+    public class ItemAttributes : NetworkBehavior
     {
       
-      [SyncVar(hook=nameof(SyncOnFire))]
-      private bool onFire;
+      //allows configuring the initial value in editor - NOT a syncvar!
+      [SerializeField]
+      private string initialName;    
+
+      //the actual syncvar
+      [SyncVar(hook=nameof(SyncItemName))]
+      private string itemName;
       
     }
     ```
     * If the field needs to be viewable externally, create a public readonly accessor:
         ```csharp
-        public bool OnFire => onFire;
+        public string ItemName => itemName;
         ```
     * If other components need to know when the syncvar changes, create a UnityEvent they can subscribe to which you invoke in your hook method.
         ```csharp
         [NonSerialized] // usually don't want these to be assignable in editor
-        public OnFireChangeEvent OnFireChange = new OnFireChangeEvent();
+        public StringEvent OnItemNameChange = new StringEvent();
         
         // event class - declare this outside of component class
-        class OnFireChangeEvent : UnityEvent<bool> { }
+        class StringEvent : UnityEvent<string> { }
         ```
 2. (Only if you have a hook method) Define a private hook method named "Sync(name of field)". The first line of the hook should update the field based on the new value. Do NOT make a protected or public hook method. Starting the method name with Sync is important because it makes it easier for others to know that this method is exclusively for changing this syncvar.
     ```csharp
-      private void SyncOnFire(bool newValue)
+      private void SyncItemName(string newName)
       {
-        this.onFire = newValue;
-        //snip - Update object sprite to indicate burning
+        this.itemName = newName;
+        //any other logic needed goes here
       }
     ```
     * You generally will need a hook unless the client doesn't need to invoke any special logic when the value changes.
@@ -40,16 +44,16 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
       //make sure to use "override" and use correct name "OnStartClient"
       public override void OnStartClient()
       {
-        SyncOnFire(this.onFire);
+        SyncItemName(this.itemName);
         base.OnStartClient();
       }
     ```
-5. (Only if you have a hook method) Implement the IServerSpawn interface and set the syncvar field to the default value in the method. This is a method which is invoked when an object is being spawned, regardless of if it's coming from the pool or not. This ensures that the object is properly re-initialized when it is being spawned from the object pool.
+5. (Only if you have a hook method) Implement the IServerSpawn interface and set the syncvar field to the initial value in the method. This is a method which is invoked when an object is being spawned, regardless of if it's coming from the pool or not. This ensures that the object is properly re-initialized when it is being spawned from the object pool.
     ```csharp
       public void OnSpawnServer()
       {
         //object starts not on fire
-        SyncOnFire(false);
+        SyncOnFire(initialName);
         
         //if extending another component
         base.OnSpawnServer();
@@ -58,13 +62,13 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
 5. (Only if you have a hook method) The ONLY place you are allowed to change the value of the syncvar field is via the syncvar hook and only on the server! Never change the value on the client side, and never modify the field directly. If you are on the server and you want to change the field value, call the hook method and pass it the new value. This ensures that the hook logic will always be fired on both client and server side.
     ```csharp
       [Server]
-      private void BecomeOnFire()
+      private void ServerChangeName(string newName)
       {
         //NO! BAD! DON'T DO THIS!
-        this.onFire = true;
+        this.itemName = newName;
 
         //YES! GOOD! DO THIS INSTEAD!
-        SyncOnFire(true);
+        SyncItemName(newName);
       }
     ```
 6. Do not rely on a consistent ordering when it comes to syncvar changes and net messages sent from the server. Due to network latency, if you change 2 syncvars and send a net message on the server, the updates could arrive on the client in any order.
@@ -74,7 +78,7 @@ Here's some symptoms of improper syncvar usage:
 1. Clients who join after the syncvar field has been updated during gameplay (sometimes called "late joining clients") will not display the correct game state. Usually caused by not calling the hook in OnStartClient, sometimes caused by failing to properly override OnStartClient (using override keyword and using the correct method name).
 2. Server player sees a different game state than the client. Usually caused by setting the syncvar field directly without going through the hook method.
 3. Client intermittently sees the incorrect game state related to a sync var. Usually caused by having SyncVar logic which has a race condition - the client is relying on the syncvar updates / server messages arriving in a particular order.
-4. A newly-spawned object behaves differently than other objects of its type. This is almost always due to failing to account for object pooling. Your SyncVar field value was set to something other than the default, then was destroyed and returned to pool, then spawned from the pool with that same field value. This is solved by implementing IServerSpawn and initializing the syncvar value.
+4. A newly-spawned object behaves differently than other objects of its type. This is due to failing to have a separate editor-assignable initial value for the field or failing to reset the field in OnSpawnServer. Your SyncVar field value was set to something other than the default, then was destroyed and returned to pool, then spawned from the pool with that same field value. This is solved by implementing IServerSpawn and initializing the syncvar value to its proper initial value (either the editor-assignable value or a hardcoded default).
 
 # Surprising SyncVar Facts
 Here are some of the things you might not know about how they work which explains the reasoning for the above practices. Not 100% certain on all of these but they might as well be true.
