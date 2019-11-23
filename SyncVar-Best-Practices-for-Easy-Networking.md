@@ -52,7 +52,7 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
     ```csharp
       public void OnSpawnServer()
       {
-        //object starts not on fire
+        //object starts with editor-configured initial name
         SyncItemName(initialName);
         
         //if extending another component
