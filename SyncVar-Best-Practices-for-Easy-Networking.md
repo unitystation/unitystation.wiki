@@ -53,7 +53,7 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
       public void OnSpawnServer()
       {
         //object starts not on fire
-        SyncOnFire(initialName);
+        SyncItemName(initialName);
         
         //if extending another component
         base.OnSpawnServer();
