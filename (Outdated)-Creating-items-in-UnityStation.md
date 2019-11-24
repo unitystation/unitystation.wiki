@@ -1,3 +1,5 @@
+NOTE: This is probably outdated, but I'm leaving it up until we're sure it's okay to take down. [The new guide is here](https://github.com/unitystation/unitystation/wiki/Creating-Items-and-Objects%3A-Now-With-Prefab-Variants).
+
 # Introduction
 In this guide we'll explore the fundamental concepts and components you'll need in order to create items in the UnityStation project.
 
