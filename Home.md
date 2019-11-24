@@ -19,10 +19,10 @@ As this project is in its early stages, this wiki will serve the purpose of prov
 * **Development**
     * [[Directory Structure]]
     * [[Component Development Checklist]]
+    * ★ [[Creating Items and Objects: Now With Prefab Variants]]
     * ★ [[Implementing Interactions]]
     * ★ [[Inventory System]]
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
-    * ★ [[Creating Items and Objects: Now With Prefab Variants]]
     * [[SyncVar Best Practices for Easy Networking]]
     * [[Navigating DM codebases (like tgstation)]]
     * [[Right Click Menu]]
