@@ -36,22 +36,18 @@ These SOs (Scriptable Objects) currently live in Resources/ScriptableObjects/Inv
 
 
 ## Storage Capacity
-Storage capacity is any ScriptableObject which subclasses `ItemStorageCapacity`. For example, `DefinedStorageCapacity` defines which kinds of items can fit in each slot, and SlotCapacity provides a simple global rule for what can fit in any slot on the object. If these aren't enough, you can simply implement your own subclass. The currently capacity classes allow you to define capacity based on the item's size and/or via a combination of whitelisted, blacklisted, and required `ItemTrait`s (defined on each prefab via the ItemAttributes component or in the ClothData SO for a cloth). For more info, refer to the wiki page on the [Trait system](https://github.com/unitystation/unitystation/wiki/Item-Traits-System).
+Storage capacity is any ScriptableObject which subclasses `ItemStorageCapacity`. For example, `DefinedStorageCapacity` defines which kinds of items can fit in each slot, and SlotCapacity provides a simple global rule for what can fit in any slot on the object. If these aren't enough, you can simply implement your own subclass. The currently capacity classes allow you to define capacity based on the item's size and/or via a combination of whitelisted, blacklisted, and required `ItemTrait`s (defined on each prefab via the ItemAttributes component). For more info, refer to the wiki page on the [Trait system](https://github.com/unitystation/unitystation/wiki/Item-Traits-System).
 
 These SOs live in Resources/ScriptableObjects/Inventory/Structure
 
 
 ## Storage Populator
-Storage populator is any ScriptableObject which subclasses `ItemStoragePopulator`, which defines how to populate an ItemStorage. Subclasses of `SlotPopulator` are used to define how to populate an individual item slot. For example, `NamedSlotStoragePopulator` defines which SlotPopulator should be used to populate each named slot. As another example, the `AutoOccupationStoragePopulator` populates a player character's storage when they spawn based on the player's occupation (and each occupation's storage is defined using a NamedSlotStoragePopulator, in addition
+Storage populator is any ScriptableObject which subclasses `ItemStoragePopulator`, which defines how to populate an ItemStorage. These are used to define the prefabs that should go in each slot. For example, `NamedSlotStoragePopulator` defines which prefab go in each named slot. As another example, the `AutoOccupationStoragePopulator` populates a player character's storage when they spawn based on the player's occupation (and each occupation's storage is defined using a NamedSlotStoragePopulator, in addition
  to a standard populator used across all occupations).
-
-Individual slots can be populated using any SO that is a subclass of SlotPopulator. For example, subclasses of Spawnable such as SpawnablePrefab and SpawnableCloth can be used to put prefabs and cloths into slots. If you need custom logic for populating a slot, you can also write your own subclass of SlotPopulator (see AutoIDSlotPopulator for example).
 
 Storage Populators can also be used in other situations, not just when an object spawns. Simply call the `ItemStorage.ServerPopulate` method and provide the instance of `ItemStoragePopulator` that should be used.
 
 These SOs currently live in Resources/ScriptableObjects/Inventory/Populators.
-
-Spawnables (for populating individual slots) live in Resources/ScriptableObjects/Lifecycle/Spawnable.
 
 ## Visibility
 The server knows all of the contents of every slot at all times. However, each client only knows the contents of the slots that the server has informed
@@ -129,8 +125,6 @@ to call this even if your object is not currently in a slot, so go ahead and jus
 ## How do I create instances of these various Scriptable Objects?
 
 In the Project pane in Unity, right click and go to Create > Inventory to see all the currently defined SOs relating to inventory.
-
-For Spawnables (for populating individual slots), simply go to Create > Spawnable to see all the possible Spawnable SOs.
 
 ## My inventory movement isn't working, why?
 
