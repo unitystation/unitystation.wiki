@@ -3,6 +3,8 @@
 - [Prefabs, Prefab Variants, and you](#prefabs-prefab-variants-and-you)
   * [Picking the Best Parent Prefab](#picking-the-best-parent-prefab)
   * [Where to Put Your New Prefab](#where-to-put-your-new-prefab)
+- [Clothing](#clothing)
+- [Non-clothing Hand Sprites](#non-clothing-hand-sprites)
 - [Working with Components](#working-with-components)
   * [ItemAttributes](#itemattributes)
   * [Integrity](#integrity)
@@ -25,6 +27,9 @@ Want to create a new item or object? Read on to find out how.
 1. Determine the best parent prefab for your object and create a prefab variant of it. See [Picking the Best Parent Prefab](#picking-the-best-parent-prefab)
 1. Find a good place to put it in the folder structure.
 2. Fill in its ItemAttributes and Integrity settings.
+3. If creating clothing, create the cloth data asset and select it in the Clothing component.
+3. If creating a non-clothing item, set up the inhand sprites in the SpriteDataHandler component.
+3. In the hierarchy for the prefab, select the Sprite child object and set the Sprite Renderer sprite to an icon representing the object.
 3. Edit the fields on the other components as necessary.
 4. Develop new components or modify the code for existing ones as needed. See [Component Development Checklist](https://github.com/unitystation/unitystation/wiki/Component-Development-Checklist)
 5. Test! Don't forget to test the following common sources of issues:
@@ -84,6 +89,26 @@ Here's a different example. I want to create a Janitor Belt that is populated wi
 Use your best judgement, but in general your new prefab should usually go in the same folder as the other prefab variants of its parent.
 
 Your prefab will need to be somewhere under a folder called "Prefab", otherwise it won't be spawnable in game.
+
+## Clothing
+If your item is something that can be worn, it needs to have sprites defined for how it looks on the player. You do this by creating
+a clothing data asset. You can set this up like so:
+
+1. Find the corresponding sprite sheet for your item under Textures/clothing.
+1. Right click > Create > Scriptable Objects > HeadsetData (for headsets), BeltData (for belts), ContainerData (for backpacks), or ClothData (for everything else).
+1. Fill in, at the very least, the fields under Base: Equipped, In Hands Left, In Hands Right, Item Icon.
+1. In your prefab's Clothing component, select this asset you just created.
+1. It's usually recommended to create a subfolder to hold your clothing asset and its associated sprites. 
+Make sure to move the corresponding json file for the sprite sheet along with the sprite sheet itself.
+
+For reference, see any of the assets created under Textures/clothing, such as Textures/clothing/head/beret/beret.asset
+
+## Non-clothing Hand Sprites
+If you're creating an item that isn't clothing, you still need to define what it looks like when in hand. You can leave this blank, but we strongly encourage you to set this up as it will still need to be done eventually.
+
+To do this, go to the SpriteDataHandler component, expand Sprite List, and set element 0 to the right hand sprite sheet and element 1 to the left hand sprite sheet.
+
+For reference, see another prefab which already does this, such as the ID card prefab (search "ID t:Prefab").
 
 
 ## Working with Components
