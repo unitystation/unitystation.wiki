@@ -29,7 +29,7 @@ Want to create a new item or object? Read on to find out how.
 2. Fill in its ItemAttributes and Integrity settings.
 3. If creating clothing, create the cloth data asset and select it in the Clothing component.
 3. If creating a non-clothing item, set up the inhand sprites in the SpriteDataHandler component.
-3. In the Hierarchy for the prefab, select the Sprite child object and set the Sprite Renderer sprite to an icon representing the object.
+3. In the hierarchy for the prefab, select the Sprite child object and set the Sprite Renderer sprite to an icon representing the object.
 3. Edit the fields on the other components as necessary.
 4. Develop new components or modify the code for existing ones as needed. See [Component Development Checklist](https://github.com/unitystation/unitystation/wiki/Component-Development-Checklist)
 5. Test! Don't forget to test the following common sources of issues:
@@ -96,7 +96,11 @@ a clothing data asset. You can set this up like so:
 
 1. Find the corresponding sprite sheet for your item under Textures/clothing.
 1. Right click > Create > Scriptable Objects > HeadsetData (for headsets), BeltData (for belts), ContainerData (for backpacks), or ClothData (for everything else).
-1. Fill in, at the very least, the fields under Base: Equipped, In Hands Left, In Hands Right, Item Icon.
+1. Fill in the fields under Base:
+   * Equipped - sprite sheet for how it looks when worn
+   * In Hands Left - sprite sheet for how it looks when in left hand 
+   * In Hands Right - sprite sheet for how it looks when in right hand
+   * Item Icon - icon for this item when it's in inventory or dropped in the world.
 1. In your prefab's Clothing component, select this asset you just created.
 1. It's usually recommended to create a subfolder to hold your clothing asset and its associated sprites. 
 Make sure to move the corresponding json file for the sprite sheet along with the sprite sheet itself.
