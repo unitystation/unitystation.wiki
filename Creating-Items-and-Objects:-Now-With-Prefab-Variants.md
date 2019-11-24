@@ -1,7 +1,26 @@
+- [Cheat Sheet](#cheat-sheet)
+- [Items and Objects](#items-and-objects)
+- [Prefabs, Prefab Variants, and you](#prefabs-prefab-variants-and-you)
+  * [Picking the Best Parent Prefab](#picking-the-best-parent-prefab)
+  * [Where to Put Your New Prefab](#where-to-put-your-new-prefab)
+- [Working with Components](#working-with-components)
+  * [ItemAttributes](#itemattributes)
+  * [Integrity](#integrity)
+  * [ItemStorage](#itemstorage)
+  * [Pickupable](#pickupable)
+  * [Untouchables](#untouchables)
+    + [Network Identity](#network-identity)
+    + [Custom Net Transform](#custom-net-transform)
+- [Putting your object in the game](#putting-your-object-in-the-game)
+  * [A note about changing a prefab](#a-note-about-changing-a-prefab)
+- [Testing](#testing)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 Want to create a new item or object? Read on to find out how.
 
-### Cheat Sheet
+## Cheat Sheet
 
 1. Determine the best parent prefab for your object and create a prefab variant of it. See [Picking the Best Parent Prefab](#picking-the-best-parent-prefab)
 1. Find a good place to put it in the folder structure.
