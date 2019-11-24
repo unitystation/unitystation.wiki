@@ -50,7 +50,7 @@ If you are familiar with DM, these work pretty much the same way as DM inheritan
 
 Any time the prefab variant's parents are changed, the variant will automatically update with those changes unless it has overridden the particular change with its own setting.
 
-To create a prefab, you first need to determine the best parent prefab to use. You shouldn't create a new prefab that isn't a variant unless you really know what you're doing.
+To create a prefab, you first need to determine the best parent prefab to use. You shouldn't create a parentless prefab unless you really know what you're doing.
 
 ### Picking the Best Parent Prefab
 
