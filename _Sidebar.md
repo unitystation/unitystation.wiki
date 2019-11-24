@@ -29,10 +29,10 @@
 * **Development**
     * [[Directory Structure]]
     * [[Component Development Checklist]]
+    * ★ [[Creating Items and Objects: Now With Prefab Variants]]
     * ★ [[Implementing Interactions]]
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * ★ [[Inventory System]]
-    * ★ [[Creating Items and Objects: Now With Prefab Variants]]
     * [[SyncVar Best Practices for Easy Networking]]
     * [[Navigating DM codebases (like tgstation)]]
     * [[Right Click Menu]]
