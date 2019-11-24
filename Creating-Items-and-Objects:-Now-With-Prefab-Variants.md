@@ -110,7 +110,7 @@ For reference, see any of the assets created under Textures/clothing, such as Te
 ## Non-clothing Hand Sprites
 If you're creating an item that isn't clothing, you still need to define what it looks like when in hand. You can leave this blank, but we strongly encourage you to set this up as it will still need to be done eventually.
 
-To do this, go to the SpriteDataHandler component, expand Sprite List, and set element 0 to the right hand sprite sheet and element 1 to the left hand sprite sheet.
+To do this, go to the SpriteDataHandler component, expand Sprite List, and set element 0 to the left hand sprite sheet and element 1 to the right hand sprite sheet.
 
 For reference, see another prefab which already does this, such as the ID card prefab (search "ID t:Prefab").
 
