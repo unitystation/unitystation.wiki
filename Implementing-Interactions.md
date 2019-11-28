@@ -128,7 +128,7 @@ An additional note about WillInteract - there are useful util methods you can us
 Yes, and this is encouraged if the interaction logic makes sense as its own component. For example, all objects which can be picked up have a Pickupable component,
 yet some objects also have other interactable components for their object-specific interactions. You can also implement multiple IF2 interfaces on a single component.
 
-When there are multiple interactable components on an object for the same interaction type, IF2 checks the components in the order
+When there are multiple interactable components on an object for the same interaction type, IF2 checks the components in the reverse order (from the bottom up to the top) 
 they appear in the GameObject's component list in Unity (drag to rearrange them). It triggers the first component whose WillInteract method
 returns true.
 
@@ -177,10 +177,10 @@ There's a few things to check:
 1. Does your component implement WillInteract? If so, check if it is returning true when you try to interact. If it returns false, your component's interaction will not be triggered.
   If there is no Willinteract method, take a look at the DefaultWillInteract class to see what default logic
   is being used.
-2. Are there any other interactable components on the object or the other object involved in the interaction? If so, check if they appear first in the object's component list,
+2. Are there any other interactable components on the object or the other object involved in the interaction? If so, check if they appear below your component in the object's component list,
 	and check if they have Willinteract methods which are returning true. To fix this, there are a few options to consider:
     * add more logic to another object's WillInteract method
-	* rearrange the components so your interaction comes first
+	* rearrange the components so your interaction is lower (thus is checked first) 
 	* move your interactable component to the other object involved in the interaction
 	
 ## Why should I implement ICheckedInteractable instead of just IInteractable?
@@ -231,10 +231,10 @@ Remember that there can be multiple components on the used object or the targete
 1. alt click
 2. throw
 3. HandApply + PositionalHandApply
-    1. Components on used object (for the object in the active hand, if occupied), in component order.
-    2. Components on target object in component order.
+    1. Components on used object (for the object in the active hand, if occupied), in reverse component order.
+    2. Components on target object in reverse component order.
 5. AimApply (this runs last so you can still melee / click things if adjacent when a gun is in hand)
-    1. Components on used object (object in the active hand), in component order.
+    1. Components on used object (object in the active hand), in reverse component order.
 
 ## Interaction Logic Flow
 Because the mouse can do so many things, the logic for interactions is a bit complicated. This section describes it in detail.
@@ -250,27 +250,27 @@ When the active hand doesn't have a loaded gun:
        button is released.
     2. If mouse is not over a MouseDraggable...
         1. IF2 - HandApply and PositionalHandApply - check interactions in the following order until one occurs.
-            1. IInteractable&lt;HandApply or PositionalHandApply> components on used object (for the object in the active hand, if occupied), in 
+            1. IInteractable&lt;HandApply or PositionalHandApply> components on used object (for the object in the active hand, if occupied), in reverse
                component order.
-            2. IInteractable&lt;HandApply or PositionalHandApply> components on target object in component order.
+            2. IInteractable&lt;HandApply or PositionalHandApply> components on target object in reverse component order.
         3. If no interactions have occurred, check IF2 AimApply interactions and stop as soon as one occurs. This runs 
            last so you can still melee / click things if adjacent when a gun is in hand)
-           1. Checks for IInteractable&lt;AimApply> components on used object (object in the active hand), in component 
+           1. Checks for IInteractable&lt;AimApply> components on used object (object in the active hand), in reverse component 
               order.
 2. Mouse held down.
     1. If we saved a MouseDraggable during the initial click and the mouse has been dragged far enough (past MouseDragDeadzone), initiate a drag and drop (show the drag shadow of the object being dragged).
        Until the object is dropped, no further interactions will occur.
 3. Mouse Button Released
     1. If we are dragging something, drop it and trigger MouseDrop interactions in the following order... 
-        1. IInteractable&lt;MouseDrop> components on dropped object in 
+        1. IInteractable&lt;MouseDrop> components on dropped object in reverse
                component order.
-        2. IInteractable&lt;MouseDrop > components on target object in component order.
+        2. IInteractable&lt;MouseDrop > components on target object in reverse component order.
     2. If we saved a MouseDraggable during the initial click but the mouse never moved past the drag deadzone
        and we have not held the mouse button down longer than MaxClickDuration...
         1. IF2 - HandApply and PositionalHandApply - check interactions in the following order until one occurs.
-            1. IInteractable&lt;HandApply or PositionalHandApply > components on used object (for the object in the active hand, if occupied), in 
+            1. IInteractable&lt;HandApply or PositionalHandApply > components on used object (for the object in the active hand, if occupied), in reverse 
                component order.
-            2. IInteractable&lt;HandApply or PositionalHandApply > components on target object in component order.
+            2. IInteractable&lt;HandApply or PositionalHandApply > components on target object in reverse component order.
         2. If no HandApply or PositionalHandApply  interactions occurred, check the old system to see if a click interaction occurs - uses 
            InputTrigger and stop as soon as one occurs.
 
@@ -280,13 +280,13 @@ When there is a loaded gun in the active hand.
     1. Are we on Harm intent? If so, shoot (trigger IInteractable&lt;AimApply> components on Gun).
     2. If not on Harm intent...
         1. IF2 - HandApply and PositionalHandApply - check interactions in the following order until one occurs.
-            1. IInteractable&lt;HandApply or PositionalHandApply> components on used object (for the object in the active hand, if occupied), in 
+            1. IInteractable&lt;HandApply or PositionalHandApply> components on used object (for the object in the active hand, if occupied), in reverse 
                component order.
-            2. IInteractable&lt;HandApply or PositionalHandApply> components on target object in component order.
+            2. IInteractable&lt;HandApply or PositionalHandApply> components on target object in reverse component order.
         2. If no HandApply interactions occurred, check the old system to see if a click interaction occurs - uses 
            InputTrigger and stop as soon as one occurs.
         3. If no interactions have occurred, check IF2 AimApply interactions and stop as soon as one occurs. This runs 
            last so you can still melee / click things if adjacent when a gun is in hand)
-           1. Checks for IInteractable&lt;AimApply> components on used object (object in the active hand), in component 
+           1. Checks for IInteractable&lt;AimApply> components on used object (object in the active hand), in reverse component 
               order.
 2. Mouse held down - continue shooting if we have an automatic (keep triggering IInteractable&lt;AimApply> components on Gun).
