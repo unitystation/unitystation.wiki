@@ -62,7 +62,7 @@ This is a bit of an art. The goal here is to pick a parent that
 
 
 Tips for how to find the best parent prefab:
-1. Try to match the hier structure in the tgstation DM codebase. Each node in the hier string should roughly match up with a node in the prefab hierarchy. For example, plasteel tiles have a hier of /obj/item/stack/tile/plasteel, so the best prefab hierarchy for this object would be Item > Stackable > Tile > Plasteel.
+1. Try to match the hier structure in the tgstation DM codebase. Each node in the hier string should roughly match up with a node in the prefab variant hierarchy. For example, plasteel tiles have a hier of /obj/item/stack/tile/plasteel, so the best place in the prefab variant hierarchy for this object would be something like Item.prefab > Stackable.prefab > Tile.prefab > Plasteel.prefab.
 1. Find an existing prefab that is similar to what you want to create, then...
    1. Go to the top of the prefab to see its parent. If the parent makes sense for your prefab, you can create your prefab as a variant of the parent or simply duplicate the similar prefab and rename the duplicate.
       * If the parent doesn't make sense as a parent for your prefab, continue up the hierarchy, check its parent, its parent's parent, etc...until you find a good fit.
