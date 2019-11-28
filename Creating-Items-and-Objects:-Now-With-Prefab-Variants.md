@@ -50,6 +50,8 @@ If you are familiar with DM, these work pretty much the same way as DM inheritan
 
 Any time the prefab variant's parents are changed, the variant will automatically update with those changes unless it has overridden the particular change with its own setting.
 
+Prefab variants are ESSENTIAL to unitystation because there are lots of objects and items in the game. If we had to edit each one individually every time there was a change to the way certain "kinds" of objects should function, it would be a huge time sink. They also naturally fit into the same structure as the DM inheritance in tgstation.
+
 To create a prefab, you first need to determine the best parent prefab to use. You shouldn't create a parentless prefab unless you really know what you're doing.
 
 ### Picking the Best Parent Prefab
@@ -59,7 +61,8 @@ This is a bit of an art. The goal here is to pick a parent that
 2. Logically makes sense as a child, so if the parent's configuration is updated you would want your prefab to gain those updates as well.
 
 
-How to find the best parent prefab:
+Tips for how to find the best parent prefab:
+1. Try to match the hier structure in the tgstation DM codebase. Each node in the hier string should roughly match up with a node in the prefab hierarchy. For example, plasteel tiles have a hier of /obj/item/stack/tile/plasteel, so the best prefab hierarchy for this object would be Item > Stackable > Tile > Plasteel.
 1. Find an existing prefab that is similar to what you want to create, then...
    1. Go to the top of the prefab to see its parent. If the parent makes sense for your prefab, you can create your prefab as a variant of the parent or simply duplicate the similar prefab and rename the duplicate.
       * If the parent doesn't make sense as a parent for your prefab, continue up the hierarchy, check its parent, its parent's parent, etc...until you find a good fit.
