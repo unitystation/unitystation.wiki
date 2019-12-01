@@ -119,6 +119,7 @@ Here's good examples of how to document each of these:
         Brute
     }  
     ```
+1. We tend to prefix variables and methods with underscores to indicate that you shouldn't use them unless you REALLY know what you are doing and understand the implications, like `Spawn._ServerFireClientServerSpawnHooks`.
 1. Any TODO comments added in a PR should be accompanied by a corresponding issue in the issue tracker. A TODO comment means that there's something we need to remember to do, so we need to put it in the issue tracker to make sure we remember.
 1. Script folders should have no more than 10 scripts in a given folder. Reorganize, refactor, or add subfolders as needed to avoid folders getting too large.
 1. Local variables should be declared near where they are used, not at the beginning of their containing block.
