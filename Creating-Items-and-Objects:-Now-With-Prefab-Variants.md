@@ -122,11 +122,11 @@ To do this, go to the SpriteDataHandler component, expand Sprite List, set eleme
 For reference, see another prefab which already does this, such as the ID card prefab (search "ID t:Prefab").
 
 ## Layers
-There are 2 kinds of layers - physics layers (used to determine what should collide with each other) and sorting layers (used to determine what should be drawn on top).
+There are 2 kinds of layers - physics layers (used to determine what should collide with each other) and sorting layers (used to determine what should be drawn on top). Order in layer is a tiebreaker for things in the same sorting layer.
 
 When creating a new object, **you must ensure the prefab's root object has the correct physics layer** (top right in the Inspector) based on what that object is. If you know of an object which functions similarly, simply use the same physics layer as it. Otherwise, [refer to the physics layer reference here.](https://github.com/unitystation/unitystation/wiki/Physics-Layers)
 
-Additionally, **you must ensure the Sprite's SpriteRenderer has the correct sorting layer and order in layer**. Sorting layer should generally match the kind of object it is (check other similar objects if you aren't sure), and order in layer should just be an arbitrary value that doesn't match any other objects' sorting layers (otherwise the order will be arbitrary and the objects might flicker between each other). In the future we might make it automatic via a script, so just do your best to pick a random number for order in layer.
+Additionally, **you must ensure the Sprite's SpriteRenderer has the correct sorting layer and order in layer**. Sorting layer should generally match the kind of object it is (check other similar objects if you aren't sure), and order in layer should just be an arbitrary value that doesn't match any other objects' order in layer within that sorting layer (otherwise the order will be arbitrary and the objects might flicker between each other). In the future we might make it automatic via a script, so just do your best to pick a random number for order in layer.
 
 ## Working with Components
 Components define how the prefab will behave. We have a lot of them! If one doesn't suit your needs, you can [develop new functionality in it or even develop your own](https://github.com/unitystation/unitystation/wiki/Component-Development-Checklist).
