@@ -29,8 +29,7 @@ Want to create a new item or object? Read on to find out how.
 2. Fill in its ItemAttributes and Integrity settings.
 3. If creating clothing, create the cloth data asset and select it in the Clothing component.
 3. If creating a non-clothing item, set up the inhand sprites in the SpriteDataHandler component.
-3. In the hierarchy for the prefab, select the Sprite child object and set the Sprite Renderer sprite to an icon representing the object. 
-3. On the Sprite child object, make sure the SpriteRenderer's sorting layer and order in layer are correct.
+3. In the hierarchy for the prefab, select the Sprite child object and set the Sprite Renderer sprite to an icon representing the object. Make sure the SpriteRenderer's sorting layer and order in layer are correct.
 3. Ensure the object's physics layer is correct. The child Sprite's physics layer can be left at default (but NOT the SpriteRenderer sorting layer).
 3. Edit the fields on the other components as necessary.
 4. Develop new components or modify the code for existing ones as needed. See [Component Development Checklist](https://github.com/unitystation/unitystation/wiki/Component-Development-Checklist)
