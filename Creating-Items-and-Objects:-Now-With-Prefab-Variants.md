@@ -122,7 +122,7 @@ To do this, go to the SpriteDataHandler component, expand Sprite List, set eleme
 For reference, see another prefab which already does this, such as the ID card prefab (search "ID t:Prefab").
 
 ## Layers
-There are 2 kinds of layers - physics layers (used to determine what should collide with each other) and drawing layers (used to determine what should be drawn on top).
+There are 2 kinds of layers - physics layers (used to determine what should collide with each other) and sorting layers (used to determine what should be drawn on top).
 
 When creating a new object, **you must ensure the prefab's root object has the correct physics layer** (top right in the Inspector) based on what that object is. If you know of an object which functions similarly, simply use the same physics layer as it. Otherwise, [refer to the physics layer reference here.](https://github.com/unitystation/unitystation/wiki/Physics-Layers)
 
