@@ -8,6 +8,7 @@
   * [Why should I implement ICheckedInteractable instead of just IInteractable?](#why-should-i-implement-icheckedinteractable-instead-of-just-iinteractable)
   * [How can I implement client side prediction and rollback?](#how-can-i-implement-client-side-prediction-and-rollback)
   * [How can I trigger interactions manually (such as for right click options)?](#how-can-i-trigger-interactions-manually-such-as-for-right-click-options)
+  * [How can I create tile interactions?](#how-can-i-create-tile-interactions)
 - [Reference](#reference)
   * [Interaction Types](#interaction-types)
   * [Precedence of Interaction Components](#precedence-of-interaction-components)
@@ -31,6 +32,7 @@ Here's a brief description of the current interaction types:
   * AimApply - like hand apply, but does not have a specific targeted object (it simply aims where the mouse is) and can occur at some interval while the mouse is being held down after being clicked in the game world. For things like shooting a semi-auto or automatic weapon, spraying fire extinguisher, etc...
   * MouseDrop - Click and drag a MouseDraggable object in the game world or an item in inventory and release it to drop on something in the game world (not in inventory). Dragging between 2 slots is handled by InventoryApply.
   * PositionalHandApply - like hand apply, but also fires when clicking empty space and also stores (and transmits) the specific position on the object that was clicked - useful for large objects which have different behavior based on where they are clicked (such as tilemaps). This is separate from HandApply so that the length of netmessages can be reduced (the vector of the position is only added to the message for PositionalHandApply but can be excluded for HandApply).
+  * TileApply - (special) used only for [tile interactions](#how-can-i-create-tile-interactions).
   
 For example, here's a simple IC, HasNetTab, which pops up a console tab (such as the shuttle console) when the component's object is clicked:
 ```csharp
@@ -208,6 +210,15 @@ For rollback, you will implement ServerRollbackClient. In this method, you can i
 
 ## How can I trigger interactions manually (such as for right click options)?
 Simply call InteractionUtils.RequestInteract, providing the details of the interaction and the component you want to trigger. 
+
+## How can I create tile interactions?
+Tile interactions can't be done using interactable components, because tiles are a separate kind of thing in Unity.
+
+Tile interactions are defined by creating Scriptable Objects which subclass TileInteraction. Some existing ones are already defined which may suit your needs (see Create > Interaction > Tile Interaction). If the existing scriptable objects don't support your needs, you can create a new subclass of TileInteraction following the example of the existing TileInteraction subclasses.
+
+To indicate that a given tile can have a particular interaction, you should locate that tile's asset (somewhere in Tilemaps/Resources/Tiles), and add your tile interaction asset to its Tile Interactions list. Interactions will be checked from top to bottom in the interactions list until one (if any) fires.
+
+For a thorough example of tile interactions, refer to the tile assets for ReinforcedWall and RWall in Tiles/Walls and examine their TileInteraction lists, and look at their TileInteraction assets. These define the logic for constructing and deconstructing reinforced walls (which are eventually turned into reinforced girders when deconstruction progresses far enough, which are actual prefabs instead of tiles).
 
 # Reference
 The remaining sections server as a reference for the details of IF2.
