@@ -29,6 +29,7 @@ As this project is in its early stages, this wiki will serve the purpose of prov
     * [[Item Traits System]]
     * [[Occupations]]
     * [[NetUI]]
+    * [[Hosting a Server]]
     * [[Spatial Relationships: Checking When Stuff Moves Away]]
     * [[Physics Layers]]
     * [[How to Map]]
