@@ -52,6 +52,7 @@
     * [[How to use the in game debugger]]
     * [[Helpful Functions Cheatsheet]]
     * [[Module Structure]]
+    * [[Mirror Upgrade Customization Notes]]
 
 
 * **Website Development**
