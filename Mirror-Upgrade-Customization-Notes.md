@@ -1,0 +1,4 @@
+This documents the customizations we've done on Mirror which will need to be manually upgraded when we upgrade mirror.
+
+Fixed telepathy shutdown in NetworkManager
+https://github.com/unitystation/unitystation/pull/2154/commits/c84b973827ab9f67ef9ae77954ae6e5a7de86653
