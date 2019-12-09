@@ -3,7 +3,7 @@ This documents the customizations we've done on Mirror which will need to be man
 ~Fixed telepathy shutdown in NetworkManager
 https://github.com/unitystation/unitystation/pull/2154/commits/c84b973827ab9f67ef9ae77954ae6e5a7de86653~ This will be moved to CustomNetworkManager in my upcoming mirror upgrade PR so it's external to mirror.
 
-Looks Like something needed to be fixed in NetworkReader also: https://github.com/unitystation/unitystation/pull/2154/commits/fe5dbb949ba263198dbfd7ce8ebe43be3a5bd5d8
+~Looks Like something needed to be fixed in NetworkReader also: https://github.com/unitystation/unitystation/pull/2154/commits/fe5dbb949ba263198dbfd7ce8ebe43be3a5bd5d8~ Nope, it was just adding an unnecessary semicolon.
 
 ~changes to clientscene and Runtime/Messages: https://github.com/unitystation/unitystation/pull/2154/commits/2517cb7224bd95375f8dcfa0c36fe99405e8b379~
 Disregard, was reverted
