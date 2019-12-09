@@ -7,3 +7,7 @@ https://github.com/unitystation/unitystation/pull/2154/commits/c84b973827ab9f67e
 
 ~changes to clientscene and Runtime/Messages: https://github.com/unitystation/unitystation/pull/2154/commits/2517cb7224bd95375f8dcfa0c36fe99405e8b379~
 Disregard, was reverted
+
+~I manually patched in this fix until it is included in the latest mirror asset store release:
+https://github.com/vis2k/Mirror/commit/0e1bc8110fb3cc4e162464a2e080eac6c70ab95e~
+Once asset store release is upgraded we can switch to it and overwrite this fix.
