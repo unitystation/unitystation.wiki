@@ -33,6 +33,7 @@
     * ★ [[Implementing Interactions]]
     * ★ [[Proper Spawning and Despawning (Object Lifecycle)]]
     * ★ [[Inventory System]]
+    * [[Simulating Lag]]
     * [[SyncVar Best Practices for Easy Networking]]
     * [[Navigating DM codebases (like tgstation)]]
     * [[Right Click Menu]]
