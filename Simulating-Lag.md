@@ -38,7 +38,7 @@ Several sites suggest Network Link Conditioner. However, THIS DOESN'T WORK FOR l
 
 
 ### OSX 10.9 (Mavericks) and Older
-NOTE: Not yet tested.
+NOTE: Not yet tested. You won't need that anyway since Unity only supports 10.12 and newer.
 
 [SpeedLimit](https://github.com/mschrag/speedlimit) - it's no longer maintained but there are more up-to-date forks and I THINK the unmaintained version works fine anyway?
 
