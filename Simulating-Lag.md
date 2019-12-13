@@ -1,5 +1,5 @@
 - [Windows](#windows)
-- [OSX 10.10 (Yosemite) and Newer](#osx-1010-yosemite-and-newer)
+- [OSX](#osx)
 - [Linux](#linux)
 
 This page shows how to simulate lag / high ping situations when playing locally or connecting to a remote server. The approach is different depending on your operating system and version, so please refer to the appropriate section for your system. Please update this page if you run into issues and remove "not yet tested" if you found it to work.
@@ -13,7 +13,7 @@ NOTE: Not yet tested.
 
 [Clumsy](https://jagt.github.io/clumsy/). 
 
-### OSX 10.10 (Yosemite) and Newer
+### OSX
 They took away IPFW, so it and several tools that depended on it no longer work. We wrote a script to use the new replacement for IPFW - pfctl / dnctl. Ignore any warnings about ALTQ. Apple decided to be special and not implement the full feature set of these tools so we have to resort to undocumented workarounds.
 
 Open a terminal in the unitystation/UnityProject folder (this is the default location if you use the Terminal tab in Rider).
