@@ -1,6 +1,5 @@
 - [Windows](#windows)
 - [OSX 10.10 (Yosemite) and Newer](#osx-1010-yosemite-and-newer)
-- [OSX 10.9 (Mavericks) and Older](#osx-109-mavericks-and-older)
 - [Linux](#linux)
 
 This page shows how to simulate lag / high ping situations when playing locally or connecting to a remote server. The approach is different depending on your operating system and version, so please refer to the appropriate section for your system. Please update this page if you run into issues and remove "not yet tested" if you found it to work.
@@ -33,16 +32,6 @@ By default it adds 300 ms of latency. You can override this using an argument. T
 ```bash
 sudo ./lag.sh 500
 ```
-
-Several sites suggest Network Link Conditioner. However, THIS DOESN'T WORK FOR localhost or 127.0.0.1, so it's pretty useless!
-
-
-### OSX 10.9 (Mavericks) and Older
-NOTE: Not yet tested. You won't need that anyway since Unity only supports 10.12 and newer.
-
-[SpeedLimit](https://github.com/mschrag/speedlimit) - it's no longer maintained but there are more up-to-date forks and I THINK the unmaintained version works fine anyway?
-
-Or, you can [use ipfw directly.](https://dzone.com/articles/simulate-network-latency) If you prefer ipfw, feel free to check in .sh scripts for turning it on and off (see the existing lag.sh and stoplag.sh scripts for reference).
 
 Several sites suggest Network Link Conditioner. However, THIS DOESN'T WORK FOR localhost or 127.0.0.1, so it's pretty useless!
 
