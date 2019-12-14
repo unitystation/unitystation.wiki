@@ -11,15 +11,6 @@
     * [[How to edit Pull Requests]]
     * [[How to use Sourcetree]] 
 
-* **Tools**
-    * [[Prefab2Tile]]
-
-* **Plugins**
-    * [[SunVox]] 
-
-* **Quick Guides**
-    * [[Networking Quicky]]
- 
 * **Contribution Guides**
     * [[Development Standards Guide]]
     * [[Starting Contribution]]
@@ -47,7 +38,6 @@
     * [[Writing Scripts]]
     * [[RPC vs Netmsg]]
     * [[Networking (Network Messages)]]
-    * [[(Outdated) Creating items in UnityStation]]
     * [[Creating and Using Tile Palettes]]
     * [[Electricity-Development]]
     * [[How to use the in game debugger]]
@@ -60,15 +50,6 @@
     * [[Setting up local webserver]]
     * [[Setting up the website for local testing]]
     * [[How to update the Website]]
-
-* **Feature Design**
-
-* **[[SS13 Features]]**
-    * [[What is this section ?]]
-    * [[Construction]]
-    * [[Intents]]
-    * [[Health]]
-    * [[Electricity]]
 
 * **[[Frequently-Asked-Questions]]**
     * [[Helpful Functions Cheatsheet]]
