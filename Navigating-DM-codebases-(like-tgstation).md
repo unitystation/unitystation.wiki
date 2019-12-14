@@ -6,3 +6,7 @@ Here's how to set things up so you can easily navigate a DM project, using tgsta
 3. Clone or download the DM codebase you want to examine (cloning is recommended so you can pull if there's any updates). For example, for tg, assuming you have git installed, you can call `git clone https://github.com/tgstation/tgstation.git`
 4. Open the tgstation folder as a workspace in VScode.
 5. Now you can easily open DM files by name using the "Go To File" command or search for terms related to the feature you want to investigate using the search function
+
+OR
+
+Just go to [/tg/station's GitHub repo](https://github.com/tgstation/tgstation) and enter whatever you're looking for in the search field. Make sure to search "In this repository"
