@@ -45,12 +45,6 @@
     * [[Module Structure]]
     * [[Mirror Upgrade Customization Notes]]
 
-
-* **Website Development**
-    * [[Setting up local webserver]]
-    * [[Setting up the website for local testing]]
-    * [[How to update the Website]]
-
 * **[[Frequently-Asked-Questions]]**
     * [[Helpful Functions Cheatsheet]]
     * [[Troubleshooting]]
