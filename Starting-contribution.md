@@ -28,6 +28,9 @@ But if you wouldn't touch Git desktop with a 10 foot stick, and you just want to
 
 For submitting contributions, Git is a must!
 
+## Disabling Antivirus
+Antivirus such as windows defender will slow down builds and development. Consider excluding the entire unitystation repo folder from your antivirus. Instructions vary depending on AV software, look it up.
+
 ## Opening the repository
 So now that you have downloaded unity and the repo, press _open_ and just browse to where you put it, be it through Git or the direct link.
 
