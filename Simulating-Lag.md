@@ -9,9 +9,9 @@ It's important to test with lag so that you can ensure the game still operates s
 When testing locally, **make sure you are connecting to 127.0.0.1 instead of localhost** (not sure if this is necessary on all OSs but it's necessary on OSX). Otherwise, most of these tools should work just fine when connecting to a remote server.
 
 ### Windows
-NOTE: Not yet tested.
-
 [Clumsy](https://jagt.github.io/clumsy/). 
+
+Use the localhost ipv4 all preset for easy lagging.
 
 ### OSX
 They took away IPFW, so it and several tools that depended on it no longer work. We wrote a script to use the new replacement for IPFW - pfctl / dnctl. Ignore any warnings about ALTQ. Apple decided to be special and not implement the full feature set of these tools so we have to resort to undocumented workarounds.
