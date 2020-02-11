@@ -10,7 +10,7 @@
 Just check the little box and download the installer. 
 At some point you'll have to make an account, but can use disposable mail for that.
 
-**Note that you should use Unity 2019.2.11 as of 11.11.2019.**
+**Note that you should use the latest version of Unity 2019.2 as of 11.11.2019.**
 
 ### Downloading the repository
 ```bash
