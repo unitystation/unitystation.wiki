@@ -34,11 +34,13 @@ These are things you should almost ALWAYS do if using syncvar. If you see places
     ```csharp
       private void SyncItemName(string newName)
       {
+        EnsureInit()
         this.itemName = newName;
         //any other logic needed goes here
       }
     ```
     * You generally will need a hook unless the client doesn't need to invoke any special logic when the value changes.
+    * EnsureInit() - SyncVar hooks may actually be called BEFORE the Awake()/Start() methods, so the recommendation is to put any necessary init logic into an EnsureInit() method and invoke that at the top of any SyncVar hooks along with Awake() (search our codebase for EnsureInit to see examples of this)
     * Note that Mirror actually does set the field automatically on the clientside when the hook is triggered by a server update, but if you called the hook directly on server side (instead of actually changing the field's value) it would not automatically change the value. This has created a lot of needless confusion and mistakes in the past because it is so situational, so sticking to the conventions documented on this page will avoid that confusion.
 3. (Only if you have a hook method) Override OnStartClient (make sure to use the "override" keyword!) and invoke the hook, passing it the current value of the field. If you are extending a component, make sure to call base.OnStartClient(). This ensures the SyncVar hook is called based on the initial value of the field that the server sends.
     ```csharp
