@@ -10,11 +10,12 @@ A lists of things that we expect in your PRs, and common mistakes / things to lo
 7. Any new objects / items follow the [Creating Items and Objects Guide](https://github.com/unitystation/unitystation/wiki/Creating-Items-and-Objects%3A-Now-With-Prefab-Variants) (especially concerning the use of prefab variants)
 
 ### Common Issues
-1. Feature doesn't work right when there's 2 clients (rather than just 1 host player and 1 client). Testing with a local headless server can make this more feasible if your computer can't handle running 3 full instances of the game.
-2. Feature doesn't work right when the round restarts.
-2. Feature doesn't work right on moving matrices or when matrices rotate.
-2. Feature doesn't work right when crossing matrices (ships) or engaging with the feature across matrices.
-2. You forgot to think about cases where the object is in inventory.
+1. Your changes break... 
+   1. when there's 2 clients (rather than just 1 host player and 1 client). Testing with a local headless server can make this more feasible if your computer can't handle running 3 full instances of the game
+   2. when the round restarts (try Networking > Restart Round to quickly restart)
+   2. on moving matrices or when matrices rotate
+   2. when crossing matrices or engaging with the feature across matrices
+2. You forgot to think about how an object should work when it is in inventory.
 2. You depended on Awake() being called before mirror hooks (SyncVar hooks, OnStartClient, OnStartServer), even though Mirror doesn't guarantee that (this often is the source of NREs). See [SyncVar Best Practices](https://github.com/unitystation/unitystation/wiki/SyncVar-Best-Practices-for-Easy-Networking)
 3. Your component / item doesn't work correctly when it is reused via the object pool. Test it by right clicking and choosing the "Respawn" admin option to see how it behaves when it's despawned and respawned (it should behave as if it is a newly spawned instance of its type and have nothing leftover from its previous state).
-4. You didn't use syncvars
+4. You didn't use syncvars as per our recommendations. See [SyncVar Best Practices](https://github.com/unitystation/unitystation/wiki/SyncVar-Best-Practices-for-Easy-Networking)
