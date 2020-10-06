@@ -72,8 +72,8 @@ note: goals that are crossed out are goals that have been completed
           <li><del>Roles, such as Cook, Botanist, Security, Engineer</del></li>
           <li>Roles specific mechanics, such as botany, cooking etc.</li>
           <li>Role Management</li>
-          <li>Piping of Atmospherics</li>
-          <li>Disposals</li>
+          <li><del>Piping of Atmospherics</del></li>
+          <li><del>Disposals</del></li>
           <li>...</li>
         </ul>
       </td>
